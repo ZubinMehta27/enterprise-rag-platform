@@ -22,6 +22,7 @@ def load_document(file_path: str, tenant_id: str) -> Document:
     if not path.exists():
         raise FileNotFoundError(f"Document not found: {file_path}")
 
+    # Infer file type from extension. We normalise to lowercase and strip the dot.
     file_type = path.suffix.lower().lstrip(".")
 
     # Route to the correct parser based on file extension
