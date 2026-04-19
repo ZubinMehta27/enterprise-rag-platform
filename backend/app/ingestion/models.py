@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import List, Optional
 import uuid
 from pydantic import BaseModel, Field
 
@@ -70,3 +70,15 @@ class Chunk(BaseModel):
     chunk_strategy: str  # "fixed" | "semantic" — records which strategy
                          # produced this chunk. Essential for eval analysis
                          # and debugging retrieval quality.
+
+class EmbeddedChunk(BaseModel):
+    """
+    A Chunk paired with its embedding vector, ready for storage in Qdrant.
+    This is the final output of the ingestion pipeline before vector storage.
+    """
+    chunk: Chunk
+    embedding: List[float]
+    embedding_model: str  # Records which model produced this vector.
+                          # Essential if we switch embedding models later —
+                          # vectors from different models are not comparable
+                          # and must be re-indexed separately.
