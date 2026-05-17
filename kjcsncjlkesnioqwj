@@ -1,0 +1,31 @@
+[1mdiff --git a/backend/app/ingestion/models.py b/backend/app/ingestion/models.py[m
+[1mindex ef932bb..0e2e7f9 100644[m
+[1m--- a/backend/app/ingestion/models.py[m
+[1m+++ b/backend/app/ingestion/models.py[m
+[36m@@ -1,5 +1,5 @@[m
+ from datetime import datetime[m
+[31m-from typing import Optional[m
+[32m+[m[32mfrom typing import List, Optional[m
+ import uuid[m
+ from pydantic import BaseModel, Field[m
+ [m
+[36m@@ -69,4 +69,16 @@[m [mclass Chunk(BaseModel):[m
+     # Chunking metadata[m
+     chunk_strategy: str  # "fixed" | "semantic" — records which strategy[m
+                          # produced this chunk. Essential for eval analysis[m
+[31m-                         # and debugging retrieval quality.[m
+\ No newline at end of file[m
+[32m+[m[32m                         # and debugging retrieval quality.[m
+[32m+[m
+[32m+[m[32mclass EmbeddedChunk(BaseModel):[m
+[32m+[m[32m    """[m
+[32m+[m[32m    A Chunk paired with its embedding vector, ready for storage in Qdrant.[m
+[32m+[m[32m    This is the final output of the ingestion pipeline before vector storage.[m
+[32m+[m[32m    """[m
+[32m+[m[32m    chunk: Chunk[m
+[32m+[m[32m    embedding: List[float][m
+[32m+[m[32m    embedding_model: str  # Records which model produced this vector.[m
+[32m+[m[32m                          # Essential if we switch embedding models later —[m
+[32m+[m[32m                          # vectors from different models are not comparable[m
+[32m+[m[32m                          # and must be re-indexed separately.[m
+\ No newline at end of file[m
